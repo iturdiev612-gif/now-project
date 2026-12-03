@@ -4,7 +4,7 @@
 .studio-shell .team-directory-title,
 .intro-bottom p {
   font-family:var(--handwriting);
-  font-weight:500;
+  font-weight:400;
   font-style:normal;
   letter-spacing:0;
   line-height:1.25;
@@ -29,3 +29,14 @@
 .portfolio-cover img.has-error{visibility:hidden}
 @keyframes cover-shimmer{to{translate:100% 0}}
 @media(prefers-reduced-motion:reduce){.image-placeholder::after{animation:none}.portfolio-cover img{transition:none}}
+
+/* Fine connected calligraphy, with enough room for ascenders and descenders. */
+.studio-shell :is(h1,h2,h3,h4),.studio-shell .team-directory-title{line-height:1.4}
+.intro-top{justify-content:flex-end}
+.intro-bottom{padding-inline:24px;box-sizing:border-box}
+.intro-bottom .intro-welcome{margin:0;max-width:min(1020px,90vw);font-size:clamp(1.8rem,3.4vw,3rem);line-height:1.5;animation:welcome-appear 1.2s ease-out both}
+.is-leaving .intro-bottom{transition:opacity .65s ease;opacity:0}
+.image-placeholder{background:rgba(195,222,216,.09);box-shadow:inset 0 0 0 1px #b6dcd712}
+@keyframes welcome-appear{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:600px){.intro-bottom .intro-welcome{font-size:clamp(1.65rem,7.2vw,2.2rem);max-width:100%;line-height:1.5}}
+@media(prefers-reduced-motion:reduce){.intro-bottom .intro-welcome{animation:none}.is-leaving .intro-bottom{transition:none}}

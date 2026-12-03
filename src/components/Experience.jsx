@@ -85,19 +85,19 @@ export function Intro({ onReady }) {
   }, []);
 
   if (!visible) return null;
-  const captions = {
-    ru: ['Большие идеи начинаются здесь.', 'Добро пожаловать в мир возможностей.', 'Ваша идея. Наша орбита.'],
-    en: ['Big ideas begin here.', 'Welcome to a world of possibilities.', 'Your idea. Our orbit.'],
-    ky: ['Чоң идеялар ушул жерден башталат.', 'Мүмкүнчүлүктөр дүйнөсүнө кош келиңиз.', 'Сиздин идеяңыз. Биздин орбита.'],
+  const welcome = {
+    ru: 'Добро пожаловать на нашу экосистему разработки.',
+    en: 'Welcome to our development ecosystem.',
+    ky: 'Биздин иштеп чыгуу экосистемабызга кош келиңиз.',
   }[language];
   return <div className={`studio-intro solar-intro stage-${stage} ${closing ? 'is-leaving' : ''}`} role="dialog" aria-modal="true" aria-label="FORGE KG">
     <div className="intro-veil" />
     <canvas className="solar-canvas" ref={scene} aria-label={language === 'ru' ? 'Солнечная система, полёт к Земле и появление логотипа FORGE KG' : 'Solar system fly-through to Earth and the FORGE KG logo'} role="img" />
-    <div className="intro-top"><span>FORGE KG <i>/</i> DIGITAL UNIVERSE</span><button className="intro-skip" ref={skipButton} onClick={finish} type="button" aria-label={text.skip}><span className="intro-skip-full">{text.skip}</span><span className="intro-skip-short">{text.skipShort}</span></button></div>
+    <div className="intro-top"><button className="intro-skip" ref={skipButton} onClick={finish} type="button" aria-label={text.skip}><span className="intro-skip-full">{text.skip}</span><span className="intro-skip-short">{text.skipShort}</span></button></div>
     <div className="flight-logo" ref={flyingLogo} role="img" aria-label="FORGE KG">
       <BrandGlobe paused />
     </div>
-    <div className="intro-bottom"><span className="intro-coordinate">{['SOLAR SYSTEM / WIDE ORBIT', 'EARTH / 42°52′ N · 74°36′ E', 'FORGE KG / KYRGYZSTAN'][stage]}</span><p key={stage}>{captions[stage]}</p><div className="intro-progress" aria-hidden="true"><span /></div><span className="intro-signature">DEVELOP · CREATE · SOLVE</span></div>
+    <div className="intro-bottom"><p className="intro-welcome">{welcome}</p></div>
   </div>;
 }
 

@@ -21,7 +21,7 @@ section{padding:90px 0}.portfolio{padding-top:56px}.section-top{margin-bottom:30
 @media(prefers-reduced-motion:reduce){.brand-aura,.intro-progress span{animation:none}.solar-canvas{display:none}.flight-logo{transition:none}.studio-shell,.intro-veil{transition:none}}
 
 /* Self-hosted handwriting with Cyrillic support on every device. */
-@font-face{font-family:'Forge Script';src:url('/assets/fonts/caveat-variable.ttf') format('truetype');font-style:normal;font-weight:400 700;font-display:swap}
+@font-face{font-family:'Forge Script';src:url('/assets/fonts/great-vibes-regular.ttf') format('truetype');font-style:normal;font-weight:400;font-display:swap}
 :root{--handwriting:'Forge Script','Segoe Script',cursive}
 .forge-hero h1,.page-head h1,.section-top h2,.cta-band h2{letter-spacing:-.035em;font-weight:400}
 .forge-hero h1{line-height:1.3;font-size:clamp(2.9rem,4vw,4.2rem)}

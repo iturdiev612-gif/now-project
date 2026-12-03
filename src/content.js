@@ -1006,7 +1006,7 @@ content.ru.heroDesc = 'Создаём сайты, в которых встреч
 content.ru.stats[2] = ['React', 'Компонентный подход'];
 content.en.stats[2] = ['React', 'Component-driven development'];
 content.ky.stats[2] = ['React', 'Компоненттик мамиле'];
-content.ru.workTitle = 'Разные бизнесы.<br><span>Наш подход.</span>';
-content.en.workTitle = 'Different businesses.<br><span>Our approach.</span>';
-content.ky.workTitle = 'Ар түрдүү бизнес.<br><span>Биздин мамиле.</span>';
+content.ru.workTitle = 'Широкий спектр<br><span>направлений.</span>';
+content.en.workTitle = 'A broad range<br><span>of expertise.</span>';
+content.ky.workTitle = 'Багыттардын<br><span>кеңири спектри.</span>';
 

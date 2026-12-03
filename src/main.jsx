@@ -20,6 +20,24 @@ async function start() {
       link.addEventListener('error', reject, { once: true });
     });
   }));
+  // Keep the initial HTML skeleton visible briefly, including on cached visits.
+  // On slow connections it stays until the real styles and app are ready.
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const elapsed = performance.now() - (window.forgeLoadingStarted || 0);
+  const wait = ms => new Promise(resolve => setTimeout(resolve, ms));
+  await Promise.all([
+    wait(reduced ? 0 : Math.max(0, 1800 - elapsed)),
+    Promise.race([
+      document.fonts.load('400 32px "Forge Script"', 'Добро пожаловать').catch(() => {}),
+      wait(2500),
+    ]),
+  ]);
+  const skeleton = document.getElementById('site-loading');
+  if (skeleton && !reduced) {
+    skeleton.classList.add('is-leaving');
+    await wait(300);
+  }
+  window.forgeLoadingCleanup?.();
   createRoot(document.getElementById('app')).render(<StrictMode><App /></StrictMode>);
 }
 

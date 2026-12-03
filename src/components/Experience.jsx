@@ -86,9 +86,9 @@ export function Intro({ onReady }) {
 
   if (!visible) return null;
   const captions = {
-    ru: ['Большие идеи начинаются здесь.', 'Ближе к нашему миру.', 'Ваша идея. Наша орбита.'],
-    en: ['Big ideas begin here.', 'Closer to our world.', 'Your idea. Our orbit.'],
-    ky: ['Чоң идеялар ушул жерден башталат.', 'Биздин дүйнөгө жакыныраак.', 'Сиздин идеяңыз. Биздин орбита.'],
+    ru: ['Большие идеи начинаются здесь.', 'Добро пожаловать в мир возможностей.', 'Ваша идея. Наша орбита.'],
+    en: ['Big ideas begin here.', 'Welcome to a world of possibilities.', 'Your idea. Our orbit.'],
+    ky: ['Чоң идеялар ушул жерден башталат.', 'Мүмкүнчүлүктөр дүйнөсүнө кош келиңиз.', 'Сиздин идеяңыз. Биздин орбита.'],
   }[language];
   return <div className={`studio-intro solar-intro stage-${stage} ${closing ? 'is-leaving' : ''}`} role="dialog" aria-modal="true" aria-label="FORGE KG">
     <div className="intro-veil" />

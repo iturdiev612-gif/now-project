@@ -1,2 +1,52 @@
 <!doctype html>
-<html lang="ru"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#001B14"><meta name="description" content="FORGE KG — команда опытных Frontend-разработчиков. Дизайн, разработка и анимация сайтов для бизнеса. 14 проектов в портфолио."><meta property="og:title" content="FORGE KG — сайты для бизнеса"><meta property="og:description" content="FORGE KG — команда опытных Frontend-разработчиков. Дизайн, разработка и анимация сайтов для бизнеса. 14 проектов в портфолио."><meta property="og:image" content="/assets/forge-logo.webp"><meta property="og:type" content="website"><title>FORGE KG — студия Frontend-разработки</title><link rel="icon" type="image/svg+xml" href="favicon.svg"><script type="module" src="/src/main.jsx"></script></head><body><div id="app"></div><noscript><main style="padding:40px;font-family:Arial;color:#f5f7fa;background:#001B14"><h1>FORGE KG</h1><p>Сайты для бизнеса · Websites for business · Бизнес үчүн сайттар</p><p>Для интерактивного сайта включите JavaScript. Please enable JavaScript.</p><p><a style="color:#70FFE0" href="https://t.me/+996501700249">Telegram: +996 501 700 249</a></p><p><a style="color:#70FFE0" href="https://wa.me/996999425453">WhatsApp: +996 999 42 54 53</a></p></main></noscript></body></html>
+<html lang="ru"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#001B14"><meta name="description" content="FORGE KG — команда опытных Frontend-разработчиков. Дизайн, разработка и анимация сайтов для бизнеса. 14 проектов в портфолио."><meta property="og:title" content="FORGE KG — сайты для бизнеса"><meta property="og:description" content="FORGE KG — команда опытных Frontend-разработчиков. Дизайн, разработка и анимация сайтов для бизнеса. 14 проектов в портфолио."><meta property="og:image" content="/assets/forge-logo.webp"><meta property="og:type" content="website"><title>FORGE KG — студия Frontend-разработки</title><link rel="icon" type="image/svg+xml" href="favicon.svg"><script type="module" src="/src/main.jsx"></script><style id="site-loading-style">
+html,body{margin:0;background:#020a10;color:#fff}
+.site-loading{box-sizing:border-box;min-height:100vh;padding:28px max(24px,calc((100vw - 1200px)/2));font:16px/1.6 Arial,sans-serif}
+.site-loading *{box-sizing:border-box}
+.loading-nav{display:flex;align-items:center;justify-content:space-between;padding-bottom:24px;border-bottom:1px solid #21433f}
+.loading-brand{font-weight:700;letter-spacing:.12em}
+.loading-block{display:block;background:#173237;border-radius:10px;position:relative;overflow:hidden}
+.loading-block::after{content:'';position:absolute;inset:0;transform:translateX(-100%);background:linear-gradient(100deg,transparent,#b6dcd71c,transparent);animation:site-shimmer 1.8s infinite}
+.loading-nav .loading-block{width:32%;height:16px}
+.loading-layout{display:grid;grid-template-columns:1fr 1fr;gap:8%;align-items:center;padding:64px 0 32px}
+.loading-title{width:90%;height:44px;margin-bottom:16px}.loading-title.short{width:65%}
+.loading-line{height:14px;width:100%;margin-top:14px}.loading-line.short{width:74%}
+.loading-buttons{display:flex;gap:14px;margin-top:30px}.loading-buttons i{width:42%;height:48px}
+.loading-art{aspect-ratio:1.33;border-radius:50%}
+.loading-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}.loading-cards i{height:160px}
+.loading-status{color:#c5d8d5;margin:28px 0 12px;max-width:600px}
+.loading-retry{font:inherit;color:#fff;background:#123b35;border:1px solid #70ffe0;border-radius:9px;padding:10px 22px;cursor:pointer}
+.loading-retry:focus-visible{outline:2px solid #fff;outline-offset:4px}
+@keyframes site-shimmer{to{transform:translateX(100%)}}
+@media(max-width:600px){.site-loading{padding:24px}.loading-layout{grid-template-columns:1fr;padding-top:44px;gap:30px}.loading-title{height:32px}.loading-art{width:80%;margin:auto}.loading-cards{grid-template-columns:1fr 1fr;gap:16px}.loading-cards i{height:100px}.loading-cards i:last-child{display:none}}
+@media(prefers-reduced-motion:reduce){.loading-block::after{animation:none}}
+</style></head><body><div id="app"><div class="site-loading" id="site-loading">
+<div aria-hidden="true"><div class="loading-nav"><span class="loading-brand">FORGE KG</span><i class="loading-block"></i></div>
+<div class="loading-layout"><div><i class="loading-block loading-title"></i><i class="loading-block loading-title short"></i><i class="loading-block loading-line"></i><i class="loading-block loading-line short"></i><div class="loading-buttons"><i class="loading-block"></i><i class="loading-block"></i></div></div><i class="loading-block loading-art"></i></div>
+<div class="loading-cards"><i class="loading-block"></i><i class="loading-block"></i><i class="loading-block"></i></div></div>
+<p class="loading-status" id="loading-status" role="status" aria-live="polite">Загружаем сайт…</p>
+<button type="button" class="loading-retry" id="loading-retry" hidden>Повторить загрузку</button></div></div>
+<script>
+(() => {
+  const status = document.getElementById('loading-status');
+  const retry = document.getElementById('loading-retry');
+  const messages = {
+    ru: ['Загружаем сайт…', 'Загрузка занимает больше времени. Проверьте подключение к интернету.', 'Нет подключения к интернету. Подключитесь и повторите загрузку.', 'Повторить загрузку'],
+    en: ['Loading the website…', 'Loading is taking longer. Please check your internet connection.', 'You are offline. Connect to the internet and try again.', 'Try again'],
+    ky: ['Сайт жүктөлүүдө…', 'Жүктөө узакка созулууда. Интернет байланышын текшериңиз.', 'Интернет байланышы жок. Интернетке туташып, кайра аракет кылыңыз.', 'Кайра жүктөө']
+  };
+  let language = 'ru';
+  try { language = localStorage.getItem('wc10-language') || 'ru'; } catch {}
+  const text = messages[language] || messages.ru;
+  document.documentElement.lang = messages[language] ? language : 'ru';
+  status.textContent = text[0]; retry.textContent = text[3];
+  retry.addEventListener('click', () => location.reload());
+  const showProblem = () => {
+    if (!status.isConnected) return;
+    status.textContent = navigator.onLine ? text[1] : text[2];
+    retry.hidden = false;
+  };
+  if (!navigator.onLine) showProblem();
+  setTimeout(showProblem, 12000);
+})();
+</script><noscript><main style="padding:40px;font-family:Arial;color:#f5f7fa;background:#001B14"><h1>FORGE KG</h1><p>Сайты для бизнеса · Websites for business · Бизнес үчүн сайттар</p><p>Для интерактивного сайта включите JavaScript. Please enable JavaScript.</p><p><a style="color:#70FFE0" href="https://t.me/+996501700249">Telegram: +996 501 700 249</a></p><p><a style="color:#70FFE0" href="https://wa.me/996999425453">WhatsApp: +996 999 42 54 53</a></p></main></noscript></body></html>

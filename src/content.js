@@ -262,7 +262,7 @@ export const content = {
       ]
     ],
     "processLabel": "Прозрачно на каждом этапе",
-    "processTitle": "Вы понимаете,<br>что происходит с проектом.",
+    "processTitle": "Полная прозрачность<br>на всех этапах.",
     "process": [
       [
         "Знакомство и задача",
@@ -589,7 +589,7 @@ export const content = {
       ]
     ],
     "processLabel": "Clarity at every stage",
-    "processTitle": "You always know<br>where your project stands.",
+    "processTitle": "Full transparency<br>at every stage.",
     "process": [
       [
         "Introduction & goals",
@@ -916,7 +916,7 @@ export const content = {
       ]
     ],
     "processLabel": "Ар бир этап түшүнүктүү",
-    "processTitle": "Долбоордун жүрүшүн<br>билип турасыз.",
+    "processTitle": "Бардык этаптарда<br>толук ачыктык.",
     "process": [
       [
         "Таанышуу жана максат",

@@ -1,0 +1,31 @@
+/* Keep headings consistently white, including former gradient accents. */
+.studio-shell :is(h1,h2,h3,h4),
+.studio-shell :is(h1,h2,h3,h4) span,
+.studio-shell .team-directory-title,
+.intro-bottom p {
+  font-family:var(--handwriting);
+  font-weight:500;
+  font-style:normal;
+  letter-spacing:0;
+  line-height:1.25;
+  color:#fff;
+  background:none;
+  -webkit-text-fill-color:currentColor;
+}
+.forge-hero h1 span{font-size:1em}
+.intro-bottom p{max-width:min(900px,90vw);margin-inline:auto;text-wrap:balance}
+.studio-shell :is(h1,h2,h3,h4){text-wrap:balance}
+.person-title h3{line-height:1.25}
+@media(max-width:600px){.intro-bottom p{font-size:clamp(1.5rem,6.4vw,2rem)}}
+
+/* Image geometry stays in place until a cover is decoded. */
+.image-placeholder{position:absolute;inset:0;display:grid;place-items:center;overflow:hidden;background:#123139;color:#d8ebe8}
+.image-placeholder::after{content:'';position:absolute;inset:0;translate:-100% 0;background:linear-gradient(100deg,transparent,#d1ede91a,transparent);animation:cover-shimmer 1.8s infinite}
+.image-placeholder.is-error::after{display:none}
+.image-placeholder span{padding:24px;text-align:center;font:400 16px/1.5 Manrope,Arial,sans-serif}
+.portfolio-cover img{transition:opacity .25s}
+.portfolio-cover img.is-loading{opacity:0}
+.portfolio-cover img.is-loaded{opacity:1}
+.portfolio-cover img.has-error{visibility:hidden}
+@keyframes cover-shimmer{to{translate:100% 0}}
+@media(prefers-reduced-motion:reduce){.image-placeholder::after{animation:none}.portfolio-cover img{transition:none}}

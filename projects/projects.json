@@ -1,0 +1,266 @@
+[
+  {
+    "id": "brick",
+    "name": "Кирпич · Актобе",
+    "category": "business",
+    "url": "https://brick-landing-eta.vercel.app/",
+    "cover": "https://brick-landing-eta.vercel.app/images/hero.jpg",
+    "color": "#b66d42",
+    "type": {
+      "ru": "Стройматериалы",
+      "en": "Building materials",
+      "ky": "Курулуш материалдары"
+    },
+    "description": {
+      "ru": "Сайт поставщика облицовочного кирпича: ассортимент, примеры фасадов и контакты для заказа.",
+      "en": "A facing-brick supplier website with a product range, facade examples and ordering contacts.",
+      "ky": "Кыш жеткирүүчүнүн сайты: ассортимент, фасаддардын үлгүлөрү жана буйрутма үчүн байланыштар."
+    },
+    "tags": {
+      "ru": [
+        "Бизнес",
+        "Каталог"
+      ],
+      "en": [
+        "Business",
+        "Catalog"
+      ],
+      "ky": [
+        "Бизнес",
+        "Каталог"
+      ]
+    },
+    "image": "assets/projects/brick.webp"
+  },
+  {
+    "id": "autoparts",
+    "name": "AutoParts KG",
+    "category": "commerce",
+    "url": "https://autoparts-project-q935.vercel.app/",
+    "cover": "https://autoparts-project-q935.vercel.app/assets/hero-BCt4AI4I.png",
+    "color": "#c94c3a",
+    "type": {
+      "ru": "Автозапчасти",
+      "en": "Auto parts",
+      "ky": "Унаа тетиктери"
+    },
+    "description": {
+      "ru": "Автомобильная витрина с категориями запчастей и карточками товаров. Всё внимание — нужной детали.",
+      "en": "An automotive storefront with parts categories and product cards, keeping the right part in focus.",
+      "ky": "Тетиктердин категориялары жана товар карточкалары бар унаа дүкөнүнүн витринасы."
+    },
+    "tags": {
+      "ru": [
+        "Магазин",
+        "Товары"
+      ],
+      "en": [
+        "Store",
+        "Products"
+      ],
+      "ky": [
+        "Дүкөн",
+        "Товарлар"
+      ]
+    },
+    "image": "assets/projects/autoparts.webp"
+  },
+  {
+    "id": "japan",
+    "name": "Japan · Путешествие",
+    "category": "travel",
+    "url": "https://japan-project-two.vercel.app/",
+    "cover": "https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?auto=format&fit=crop&w=1200&q=85",
+    "color": "#c53e4a",
+    "type": {
+      "ru": "Туризм и культура",
+      "en": "Travel & culture",
+      "ky": "Туризм жана маданият"
+    },
+    "description": {
+      "ru": "Атмосферный проект о Японии: история, культура и направления для путешествия в одной визуальной истории.",
+      "en": "An atmospheric exploration of Japan, bringing history, culture and destinations into one visual story.",
+      "ky": "Япониянын тарыхы, маданияты жана саякат багыттары тууралуу таасирдүү визуалдык долбоор."
+    },
+    "tags": {
+      "ru": [
+        "Промосайт",
+        "Впечатления"
+      ],
+      "en": [
+        "Promotional site",
+        "Experience"
+      ],
+      "ky": [
+        "Промосайт",
+        "Таасирлер"
+      ]
+    },
+    "image": "assets/projects/japan.webp"
+  },
+  {
+    "id": "aroma",
+    "name": "AROMA DONNA",
+    "category": "commerce",
+    "url": "https://aroma-donna.vercel.app/",
+    "cover": "https://aroma-donna.vercel.app/images/hero/hero-perfume.png",
+    "color": "#998063",
+    "type": {
+      "ru": "Парфюмерия",
+      "en": "Perfumery",
+      "ky": "Атырлар"
+    },
+    "description": {
+      "ru": "Сдержанная подача парфюмерного бренда: коллекция ароматов, выразительные изображения и каталог.",
+      "en": "A refined perfume brand presentation with fragrance collections, expressive imagery and a catalog.",
+      "ky": "Атыр брендинин көрктүү сайты: жыпар жыттар коллекциясы, сүрөттөр жана каталог."
+    },
+    "tags": {
+      "ru": [
+        "Бренд",
+        "Каталог"
+      ],
+      "en": [
+        "Brand",
+        "Catalog"
+      ],
+      "ky": [
+        "Бренд",
+        "Каталог"
+      ]
+    },
+    "image": "assets/projects/aroma.webp"
+  },
+  {
+    "id": "azalia",
+    "name": "Азалия",
+    "category": "commerce",
+    "url": "https://azalia-flower-shop.vercel.app/",
+    "cover": "https://azalia-flower-shop.vercel.app/assets/bouquet-garden-vaC0Uhpt.jpg",
+    "color": "#926d85",
+    "type": {
+      "ru": "Цветочный магазин",
+      "en": "Flower shop",
+      "ky": "Гүл дүкөнү"
+    },
+    "description": {
+      "ru": "Цветочная витрина с букетами и коллекциями. Мягкая палитра помогает передать настроение бренда.",
+      "en": "A floral storefront with bouquets and collections, using a soft palette to express the brand’s mood.",
+      "ky": "Гүлдестелер жана коллекциялар витринасы. Жумшак түстөр бренддин маанайын чагылдырат."
+    },
+    "tags": {
+      "ru": [
+        "Магазин",
+        "Коллекции"
+      ],
+      "en": [
+        "Store",
+        "Collections"
+      ],
+      "ky": [
+        "Дүкөн",
+        "Коллекциялар"
+      ]
+    },
+    "image": "assets/projects/azalia.webp"
+  },
+  {
+    "id": "aframe",
+    "name": "A-FRAME KG",
+    "category": "travel",
+    "url": "https://a-frame-vscode-ne4d.vercel.app/ru",
+    "cover": "https://a-frame-vscode-ne4d.vercel.app/images/hero.webp",
+    "color": "#5c7968",
+    "type": {
+      "ru": "Домики и отдых",
+      "en": "Cabins & getaways",
+      "ky": "Үйлөр жана эс алуу"
+    },
+    "description": {
+      "ru": "Сервис знакомства с A-frame домиками: природа, варианты размещения и интерфейс поиска отдыха.",
+      "en": "A cabin discovery experience with nature, accommodation options and a getaway search interface.",
+      "ky": "A-frame үйлөрүн табуу сервиси: жаратылыш, жайгашуу варианттары жана эс алуу издөө интерфейси."
+    },
+    "tags": {
+      "ru": [
+        "Туризм",
+        "Поиск"
+      ],
+      "en": [
+        "Travel",
+        "Search"
+      ],
+      "ky": [
+        "Туризм",
+        "Издөө"
+      ]
+    },
+    "image": "assets/projects/aframe.webp"
+  },
+  {
+    "id": "moltur",
+    "name": "МӨЛТУР SPA",
+    "category": "business",
+    "url": "https://moltur-spa.vercel.app/",
+    "cover": "https://moltur-spa.vercel.app/assets/photos/pool-hall.jpg",
+    "color": "#547b7d",
+    "type": {
+      "ru": "SPA и wellness",
+      "en": "Spa & wellness",
+      "ky": "SPA жана wellness"
+    },
+    "description": {
+      "ru": "Знакомство со SPA-центром в Канте: пространства, процедуры и спокойная визуальная подача отдыха.",
+      "en": "An introduction to a spa in Kant, showcasing its spaces, treatments and a calm approach to relaxation.",
+      "ky": "Канттагы SPA-борбор: эс алуу жайлары, процедуралар жана тынч визуалдык маанай."
+    },
+    "tags": {
+      "ru": [
+        "Услуги",
+        "Промосайт"
+      ],
+      "en": [
+        "Services",
+        "Promotional site"
+      ],
+      "ky": [
+        "Кызматтар",
+        "Промосайт"
+      ]
+    },
+    "image": "assets/projects/moltur.webp"
+  },
+  {
+    "id": "calma",
+    "name": "Calma Mountain",
+    "category": "travel",
+    "url": "https://calma-mountain.vercel.app/",
+    "cover": "https://calma-mountain.vercel.app/images/hero-mountains.webp",
+    "color": "#677360",
+    "type": {
+      "ru": "Горный отдых",
+      "en": "Mountain retreats",
+      "ky": "Тоодо эс алуу"
+    },
+    "description": {
+      "ru": "Сайт A-frame домиков рядом с Бишкеком: горные пейзажи, интерьеры и атмосфера уединённого отдыха.",
+      "en": "A-frame cabins near Bishkek, presented through mountain scenery, interiors and a secluded retreat atmosphere.",
+      "ky": "Бишкекке жакын A-frame үйлөрү: тоолор, интерьерлер жана тынч эс алуунун маанайы."
+    },
+    "tags": {
+      "ru": [
+        "Гостеприимство",
+        "Лендинг"
+      ],
+      "en": [
+        "Hospitality",
+        "Landing page"
+      ],
+      "ky": [
+        "Меймандостук",
+        "Лендинг"
+      ]
+    },
+    "image": "assets/projects/calma.webp"
+  }
+]

@@ -6,6 +6,7 @@ import './forge.css';
 import './studio.css';
 import './theme.css';
 import './emerald.css';
+import './cosmos.css';
 
 createRoot(document.getElementById('app')).render(<StrictMode><App /></StrictMode>);
 

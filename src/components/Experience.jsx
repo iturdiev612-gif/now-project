@@ -1,12 +1,12 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useStudio } from '../StudioContext.jsx';
 import { mountSolar } from '../lib/solar.js';
-import Earth from './Earth.jsx';
+import BrandGlobe from './BrandGlobe.jsx';
 
 const copy = {
-  ru: { enter: 'Войти на сайт', skip: 'Пропустить заставку', orbit: 'Идеи выходят на новую орбиту', view: 'СМОТРЕТЬ', scroll: 'Листайте, чтобы открыть больше', replay: 'Повторить заставку' },
-  en: { enter: 'Enter the studio', skip: 'Skip intro', orbit: 'Ideas enter a new orbit', view: 'EXPLORE', scroll: 'Scroll to discover more', replay: 'Replay intro' },
-  ky: { enter: 'Сайтка кирүү', skip: 'Киришүүнү өткөрүү', orbit: 'Идеялар жаңы орбитага чыгат', view: 'КӨРҮҮ', scroll: 'Көбүрөөк көрүү үчүн жылдырыңыз', replay: 'Киришүүнү кайталоо' },
+  ru: { enter: 'Войти на сайт', skip: 'Пропустить заставку', skipShort: 'Пропустить', orbit: 'Идеи выходят на новую орбиту', view: 'СМОТРЕТЬ', scroll: 'Листайте, чтобы открыть больше', replay: 'Повторить заставку' },
+  en: { enter: 'Enter the studio', skip: 'Skip intro', skipShort: 'Skip intro', orbit: 'Ideas enter a new orbit', view: 'EXPLORE', scroll: 'Scroll to discover more', replay: 'Replay intro' },
+  ky: { enter: 'Сайтка кирүү', skip: 'Киришүүнү өткөрүү', skipShort: 'Өткөрүү', orbit: 'Идеялар жаңы орбитага чыгат', view: 'КӨРҮҮ', scroll: 'Көбүрөөк көрүү үчүн жылдырыңыз', replay: 'Киришүүнү кайталоо' },
 };
 
 export function Intro({ onReady }) {
@@ -45,25 +45,37 @@ export function Intro({ onReady }) {
 
   useEffect(() => {
     if (!closing) return;
+    // Keep the flying globe alive until it reaches the real destination.
+    // Hide that destination during the flight so the Earth never duplicates.
+    const target = document.querySelector('[data-logo-destination]') || document.querySelector('.header .logo');
+    target?.classList.add('logo-docking-target');
     onReady(true);
-    let animation, raf;
+    let animation, raf, disposed = false;
     const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const complete = () => {
+      if (disposed) return;
+      try { sessionStorage.setItem('forge-intro-emerald-v1', '1'); } catch { /* Storage is optional. */ }
+      target?.classList.remove('logo-docking-target');
+      setVisible(false);
+      onReady(true);
+    };
     const dock = () => {
       const logo = flyingLogo.current;
-      const target = document.querySelector('[data-logo-destination]') || document.querySelector('.header .logo');
-      if (!logo || !target) return;
+      if (!logo || !target) { complete(); return; }
+      // On a narrow screen the destination can sit below the first viewport.
+      // Bring it into view before the veil lifts, rather than flying off-screen.
+      if (target.matches('[data-logo-destination]') && target.getBoundingClientRect().bottom > innerHeight - 72) {
+        target.scrollIntoView({ block: 'center', behavior: 'instant' });
+      }
       const from = logo.getBoundingClientRect(), to = target.getBoundingClientRect();
       animation = logo.animate([
         { transform: 'translate(0,0) scale(1)', opacity: 1 },
-        { transform: `translate(${to.left-from.left}px,${to.top-from.top}px) scale(${to.width/from.width},${to.height/from.height})`, opacity: target.matches('[data-logo-destination]') ? 1 : 0 },
-      ], { duration: reduced ? 0 : 1600, easing: 'cubic-bezier(.45,0,.2,1)', fill: 'forwards' });
+        { transform: `translate(${to.left-from.left}px,${to.top-from.top}px) scale(${to.width/from.width},${to.height/from.height})`, opacity: 1 },
+      ], { duration: reduced ? 0 : 1800, easing: 'cubic-bezier(.4,0,.2,1)', fill: 'forwards' });
+      animation.finished.then(() => { if (!disposed) raf = requestAnimationFrame(complete); }).catch(() => { if (!disposed) complete(); });
     };
     raf = requestAnimationFrame(() => { raf = requestAnimationFrame(dock); });
-    const timer = setTimeout(() => {
-      try { sessionStorage.setItem('forge-intro-emerald-v1', '1'); } catch { /* Storage is optional. */ }
-      setVisible(false); onReady(true);
-    }, reduced ? 60 : 1700);
-    return () => { clearTimeout(timer); cancelAnimationFrame(raf); animation?.cancel(); };
+    return () => { disposed = true; cancelAnimationFrame(raf); animation?.cancel(); target?.classList.remove('logo-docking-target'); };
   }, [closing, onReady]);
 
   useEffect(() => {
@@ -81,12 +93,9 @@ export function Intro({ onReady }) {
   return <div className={`studio-intro solar-intro stage-${stage} ${closing ? 'is-leaving' : ''}`} role="dialog" aria-modal="true" aria-label="FORGE KG">
     <div className="intro-veil" />
     <canvas className="solar-canvas" ref={scene} aria-label={language === 'ru' ? 'Солнечная система, полёт к Земле и появление логотипа FORGE KG' : 'Solar system fly-through to Earth and the FORGE KG logo'} role="img" />
-    <div className="intro-top"><span>FORGE KG <i>/</i> DIGITAL UNIVERSE</span><button ref={skipButton} onClick={finish} type="button">{text.skip} <span aria-hidden="true">×</span></button></div>
+    <div className="intro-top"><span>FORGE KG <i>/</i> DIGITAL UNIVERSE</span><button className="intro-skip" ref={skipButton} onClick={finish} type="button" aria-label={text.skip}><span className="intro-skip-full">{text.skip}</span><span className="intro-skip-short">{text.skipShort}</span></button></div>
     <div className="flight-logo" ref={flyingLogo} role="img" aria-label="FORGE KG">
-      <Earth paused />
-      <div className="orbit-wrap" aria-hidden="true" />
-      <img className="flight-globe" src="assets/forge-logo-hd.png" width="1456" height="1088" alt="" />
-      <img className="flight-name" src="assets/forge-logo-hd.png" width="1456" height="1088" alt="" />
+      <BrandGlobe paused />
     </div>
     <div className="intro-bottom"><span className="intro-coordinate">{['SOLAR SYSTEM / WIDE ORBIT', 'EARTH / 42°52′ N · 74°36′ E', 'FORGE KG / KYRGYZSTAN'][stage]}</span><p key={stage}>{captions[stage]}</p><div className="intro-progress" aria-hidden="true"><span /></div><span className="intro-signature">DEVELOP · CREATE · SOLVE</span></div>
   </div>;

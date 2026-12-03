@@ -56,7 +56,7 @@ export function Footer() {
         <a href={contacts.whatsapp} target="_blank" rel="noopener noreferrer">WhatsApp</a>
       </div>
     </div>
-    <div className="footer-wordmark" aria-hidden="true">FORGE<span>KG</span><i>✳</i></div>
+    <div className="footer-wordmark" aria-hidden="true">FORGE<span>KG</span><svg className="footer-laptop" viewBox="0 0 64 48" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" focusable="false"><rect x="10" y="4" width="44" height="31" rx="3" /><path d="M10 35 3 41v3h58v-3l-7-6M3 41h58M26 41h12M26 15l-5 5 5 5m12-10 5 5-5 5m-4-12-4 14" /></svg></div>
     <div className="footer-bottom"><span>© {new Date().getFullYear()} FORGE KG · {t.footerLine}</span><ReplayIntro /><span>{t.local}</span></div>
   </div></footer>;
 }

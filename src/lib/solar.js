@@ -66,7 +66,9 @@ export function mountSolar(canvas, onStage, reduced) {
       if(i===5){ctx.save();ctx.translate(x,y);ctx.rotate(-.35);ctx.scale(1,.32);ctx.strokeStyle='#c9b58e99';ctx.lineWidth=r*.3;ctx.beginPath();ctx.ellipse(0,0,r*1.8,r*1.8,0,0,Math.PI*2);ctx.stroke();ctx.restore();}
       if(zoom<.05&&width>620){ctx.fillStyle='#adc7bd';ctx.font='11px Arial';ctx.textAlign='center';ctx.fillText(p[0].toUpperCase(),x,y+r+18);}
     }ctx.restore();
-    const [ex,ey]=point(...ep);earth(ex,ey,8*scale,Math.min(t,10.6));ctx.globalAlpha=1;
+    // Hand the Earth over to the shared logo without leaving a second globe behind.
+    const [ex,ey]=point(...ep);ctx.globalAlpha=1-ease((t-7.2)/.7);
+    earth(ex,ey,8*scale,Math.min(t,7.2)*(.265/.025/7.2));ctx.globalAlpha=1;
     if(zoom<.15){ctx.fillStyle='#70ffe0';ctx.font='12px Arial';ctx.textAlign='center';ctx.fillText('EARTH',ex,ey+8*scale+20);ctx.strokeStyle='#70ffe060';ctx.beginPath();ctx.arc(ex,ey,8*scale+7,0,Math.PI*2);ctx.stroke();}
     if(!reduced&&t<10.9)frame=requestAnimationFrame(draw);
   }

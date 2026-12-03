@@ -1,4 +1,5 @@
 Earth texture: threejs.org/examples/textures/planets/earth_atmos_2048.jpg (Three.js example asset).
+Cosmic background (forge-cosmos.png): generated with the built-in Imagegen tool on 2026-12-03. Original art directed for this website: dark navy space, teal nebulae, stars, distant planets, comets and a cratered moon. No text or interface baked into the image.
 Horizon cover: NASA, ESA, CSA, STScI — Cosmic Cliffs, Webb image weic2205a; https://esawebb.org/images/weic2205a/
 Other project covers: images used by the linked project websites.
 Easy Peasy English: original typographic cover, not a website screenshot.

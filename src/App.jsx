@@ -9,6 +9,7 @@ import { CallToAction, FAQ, Formats, Niches, Process, Team } from './components/
 import { PageHead } from './components/UI.jsx';
 import Contact from './pages/Contact.jsx';
 import { Intro, RevealMotion } from './components/Experience.jsx';
+import SpaceBackdrop from './components/SpaceBackdrop.jsx';
 
 const route = location.pathname.split('/').pop()?.replace('.html', '') || 'index';
 const page = ['index', 'services', 'work', 'team', 'contact'].includes(route) ? route : 'index';
@@ -63,7 +64,7 @@ function StudioApp() {
     return () => cancelAnimationFrame(frame);
   }, []);
 
-  return <><Intro onReady={setReady} /><div className={`studio-shell ${ready ? 'is-ready' : ''}`} inert={!ready ? true : undefined}><Header page={page} /><main id="main" ref={main}><PageContent /></main><Footer /><MessengerDock /><RevealMotion /></div></>;
+  return <><SpaceBackdrop /><Intro onReady={setReady} /><div className={`studio-shell ${ready ? 'is-ready' : ''}`} inert={!ready ? true : undefined}><Header page={page} /><main id="main" ref={main}><PageContent /></main><Footer /><MessengerDock /><RevealMotion /></div></>;
 }
 
 export default function App() {

@@ -6,7 +6,7 @@ export default function Earth({ paused }) {
   useEffect(() => {
     const canvas=ref.current,ctx=canvas.getContext('2d');
     if(!ctx)return;
-    const size=240,sphere=document.createElement('canvas');sphere.width=sphere.height=size;
+    const size=360,sphere=document.createElement('canvas');sphere.width=sphere.height=size;
     const sc=sphere.getContext('2d'),pixels=sc.createImageData(size,size),coords=[];
     for(let y=0;y<size;y++)for(let x=0;x<size;x++){
       const nx=(x+.5-size/2)/(size/2),ny=(y+.5-size/2)/(size/2),d=nx*nx+ny*ny;

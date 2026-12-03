@@ -169,12 +169,12 @@ export const teamMembers = [
     }
   },
   {
-    "id": "amantu",
-    "initials": "А",
+    "id": "amantur",
+    "initials": "АА",
     "name": {
-      "ru": "Аманту",
-      "en": "Amantu",
-      "ky": "Аманту"
+      "ru": "Акбаралиев Амантур",
+      "en": "Amantur Akbaraliev",
+      "ky": "Акбаралиев Амантур"
     },
     "role": {
       "ru": "Frontend-разработчик",

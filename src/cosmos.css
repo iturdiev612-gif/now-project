@@ -1,0 +1,65 @@
+/* One continuous space scene shared by every page. */
+:root,:root[data-theme]{
+  --bg:#020a10;
+  --surface:#052326;
+  --muted:#bbd1d0;
+  --panel:linear-gradient(140deg,#073735b8,#020f18e8 85%);
+  --panel-border:#71dfcf40;
+}
+html,body{background:var(--bg)}
+body::before{
+  background:linear-gradient(90deg,#020a104d,#020a1008 65%,#020a101a),url('/assets/forge-cosmos.png') center center / cover no-repeat,#020a10;
+}
+main>section,.forge-hero,.page-head,.portfolio,.portfolio+section,.calc-section,.team-section,.team-section-full,.footer{background:transparent}
+.header{background:#020d15d9;border-color:#72e4d32b}
+.navlinks.open{background:#020f18f5}
+.hero-copy>p,.section-top>p,.portfolio-body>p{color:#c2d5d5}
+.hero-copy h1,.section-top h2,.page-head h1{text-shadow:0 2px 24px #000b}
+.stat-strip{background:linear-gradient(110deg,#063a36bb,#030f1bdf);border-color:#71dfcf40;backdrop-filter:blur(10px)}
+.person-card{background:linear-gradient(140deg,#073735b8,#020f18e8);border-color:#71dfcf40}
+.team-directory{background:linear-gradient(145deg,#07373570,#020f18b8)}
+.footer{background:linear-gradient(transparent,#020a10c9)}
+.footer-laptop{display:block;flex-shrink:0;width:.82em;height:.65em;margin-left:auto;color:#70ffe0;filter:drop-shadow(0 0 12px #00dca726)}
+.space-backdrop{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;contain:strict}
+.space-comet{position:absolute;left:75%;top:10%;width:180px;height:2px;opacity:0;background:linear-gradient(90deg,transparent,#7be7df88,#ecffff);border-radius:50%;transform:rotate(145deg);animation:space-comet 17s linear infinite;filter:drop-shadow(0 0 5px #73ffe4)}
+.space-comet::after{content:'';position:absolute;right:0;top:-2px;width:6px;height:6px;border-radius:50%;background:#efffff;box-shadow:0 0 12px #94ffef}
+.comet-two{left:95%;top:47%;width:120px;animation-duration:23s;animation-delay:7s}
+@keyframes space-comet{0%,78%{opacity:0;translate:120px -80px}80%{opacity:.9}89%{opacity:.6}94%,100%{opacity:0;translate:-650px 420px}}
+
+/* A single clean ellipse replaces all raster and decorative orbit layers. */
+.brand-planet{aspect-ratio:1456/1088;background:none}
+.globe-art{position:relative;width:100%;aspect-ratio:1456/1088;isolation:isolate}
+.globe-art .natural-earth,.planet-stage .globe-art .natural-earth,.flight-logo .globe-art .natural-earth{
+  position:absolute;left:21.3%;top:10.8%;width:57.4%;height:auto;aspect-ratio:1;z-index:1;filter:none;mix-blend-mode:normal;opacity:1;
+}
+.globe-orbit,.globe-wordmark{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.globe-orbit{z-index:2;filter:drop-shadow(0 0 4px #00ffae) drop-shadow(0 0 12px #00dca780)}
+.globe-orbit ellipse{fill:none;stroke:#78ffe0;stroke-width:4;vector-effect:non-scaling-stroke}
+.globe-wordmark{z-index:3;mix-blend-mode:normal;filter:url(#forge-ink-key) hue-rotate(-65deg) saturate(.85)}
+.brand-aura{inset:12% 8%;background:radial-gradient(ellipse,#00eeaa20,transparent 70%)}
+.flight-logo{opacity:0;mix-blend-mode:normal;filter:none;transition:opacity .7s}
+.stage-2 .flight-logo,.is-leaving .flight-logo{opacity:1}
+.stage-2 .flight-logo .globe-art{animation:globe-settle 1.4s cubic-bezier(.2,.65,.2,1) both}
+.is-leaving .flight-logo .globe-art{animation:none}
+.is-leaving .flight-logo{opacity:1;transition:none;will-change:transform}
+.is-leaving .solar-canvas{transition-duration:.25s}
+.logo-docking-target{visibility:hidden!important}
+.intro-top .intro-skip{display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;min-height:44px;padding:10px 19px;border:1px solid #83ffe045;border-radius:999px;color:#d0f7ed;background:linear-gradient(135deg,#0c342d99,#041713aa);box-shadow:inset 0 1px #c5fff00d,0 4px 24px #0003;backdrop-filter:blur(12px);font:500 13px/1.3 Manrope,sans-serif;letter-spacing:.01em;transition:background .2s,border-color .2s,box-shadow .2s;white-space:nowrap}
+.intro-top .intro-skip:hover{border-color:#83ffe09c;background:#123e35c9;box-shadow:0 0 22px #50ffd51a}
+.intro-top .intro-skip:focus{outline:none}
+.intro-top .intro-skip:focus-visible{outline:2px solid #9affdf;outline-offset:4px}
+.intro-top .intro-skip span{padding:0;font:inherit}
+.intro-skip-short{display:none}
+@keyframes globe-settle{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:none}}
+.person-title h3{overflow-wrap:anywhere}
+@media(max-width:600px){
+  body::before{background-position:64% center}
+  .globe-orbit ellipse{stroke-width:2}
+  .space-comet{width:100px}
+  .intro-top{gap:12px}
+  .intro-top>span{max-width:110px}
+  .intro-top .intro-skip{min-height:40px;padding:9px 16px;font-size:12px}
+  .intro-skip-full{display:none}
+  .intro-skip-short{display:inline}
+}
+@media(prefers-reduced-motion:reduce){.space-comet{display:none}.flight-logo,.globe-art{animation:none!important;transition:none!important}}

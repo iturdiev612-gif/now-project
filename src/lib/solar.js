@@ -1,6 +1,6 @@
 // Dependency-free cinematic fly-through. Sizes and distances are composed, not to scale.
 export function mountSolar(canvas, onStage, reduced) {
-  const ctx = canvas.getContext('2d', { alpha: false });
+  const ctx = canvas.getContext('2d', { alpha: true });
   if (!ctx) return () => {};
   let frame=0, disposed=false, width=1, height=1, start=0, last=0, texture;
   const sphere=document.createElement('canvas');
@@ -45,8 +45,8 @@ export function mountSolar(canvas, onStage, reduced) {
     // Reach Earth in five seconds; logo assembly begins at this handover.
     const t=reduced?10:Math.min((now-start)/1000*1.45,10.9), zoom=ease((t-3.1)/4.1);
     const next=t<3.1?0:t<7.2?1:2;if(next!==stage){stage=next;onStage(next);}
-    ctx.fillStyle='#000b08';ctx.fillRect(0,0,width,height);
-    const nebula=ctx.createRadialGradient(width*.6,height*.43,0,width*.6,height*.43,width*.65);nebula.addColorStop(0,'#003b284d');nebula.addColorStop(1,'#001b1400');ctx.fillStyle=nebula;ctx.fillRect(0,0,width,height);
+    // Keep the intro's Milky Way backdrop visible beneath the moving planets.
+    ctx.clearRect(0,0,width,height);
     stars.forEach((s,i)=>{ctx.globalAlpha=s.a*(.8+.2*Math.sin(t*.4+i));ctx.fillStyle=i%8?'#b8d7d1':'#70ffe0';ctx.beginPath();ctx.arc((s.x*width+t*(s.r>.6?1.5:.4))%width,s.y*height,s.r,0,Math.PI*2);ctx.fill();});ctx.globalAlpha=1;
     const base=Math.min(width/1340,height/760), angle=-.25+t*.075, tilt=.46+zoom*.2;
     function position(p){const a=p[4]+t*p[5]*.18;const x=Math.cos(a)*p[1],z=Math.sin(a)*p[1];return [x*Math.cos(angle)-z*Math.sin(angle),(x*Math.sin(angle)+z*Math.cos(angle))*tilt];}

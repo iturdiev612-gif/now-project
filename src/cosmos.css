@@ -26,6 +26,11 @@ main>section,.forge-hero,.page-head,.portfolio,.portfolio+section,.calc-section,
 .comet-two{left:95%;top:47%;width:120px;animation-duration:23s;animation-delay:7s}
 @keyframes space-comet{0%,78%{opacity:0;translate:120px -80px}80%{opacity:.9}89%{opacity:.6}94%,100%{opacity:0;translate:-650px 420px}}
 
+/* The Milky Way belongs only to the intro; the site's backdrop stays separate. */
+.solar-intro .intro-veil{
+  background:linear-gradient(#02071433,#02071455),url('/assets/intro-milky-way.jpg') center / cover no-repeat,#020714;
+}
+
 /* A single clean ellipse replaces all raster and decorative orbit layers. */
 .brand-planet{aspect-ratio:1456/1088;background:none}
 .globe-art{position:relative;width:100%;aspect-ratio:1456/1088;isolation:isolate}

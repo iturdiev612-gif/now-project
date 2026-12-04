@@ -9,7 +9,7 @@ const copy = {
   ky: { enter: 'Сайтка кирүү', skip: 'Киришүүнү өткөрүү', skipShort: 'Өткөрүү', orbit: 'Идеялар жаңы орбитага чыгат', view: 'КӨРҮҮ', scroll: 'Көбүрөөк көрүү үчүн жылдырыңыз', replay: 'Киришүүнү кайталоо' },
 };
 
-export function Intro({ onReady, onDocked }) {
+export function Intro({ onReady, onAssembly }) {
   const { language } = useStudio();
   const text = copy[language];
   const scene = useRef(null);
@@ -25,24 +25,38 @@ export function Intro({ onReady, onDocked }) {
   const finish = useCallback(() => setClosing(true), []);
 
   useEffect(() => {
-    if (!visible) { onReady(true); onDocked(true); return; }
+    if (!visible) { onReady(true); onAssembly(true); return; }
     onReady(false);
-    onDocked(false);
+    onAssembly(false);
     const previous = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
     returnFocus.current = document.activeElement;
     skipButton.current?.focus({ preventScroll: true });
     const escape = event => { if (event.key === 'Escape') finish(); };
     document.addEventListener('keydown', escape);
-    const timer = setTimeout(finish, matchMedia('(prefers-reduced-motion: reduce)').matches ? 180 : 10800);
+    // Fallback only: the normal exit follows the Earth arrival below.
+    const timer = setTimeout(finish, matchMedia('(prefers-reduced-motion: reduce)').matches ? 180 : 9000);
     return () => { clearTimeout(timer); document.body.style.overflow = previous; document.removeEventListener('keydown', escape); if (returnFocus.current?.isConnected) returnFocus.current.focus({ preventScroll: true }); };
-  }, [visible, finish, onReady, onDocked]);
+  }, [visible, finish, onReady, onAssembly]);
+
+  const handleStage = useCallback(next => {
+    setStage(next);
+    // Both copies assemble on the same frame, so docking never restarts the logo.
+    if (next === 2) onAssembly(true);
+  }, [onAssembly]);
 
   useEffect(() => {
     if (!visible || !scene.current) return;
     setStage(0);
-    return mountSolar(scene.current, setStage, matchMedia('(prefers-reduced-motion: reduce)').matches);
-  }, [visible]);
+    return mountSolar(scene.current, handleStage, matchMedia('(prefers-reduced-motion: reduce)').matches);
+  }, [visible, handleStage]);
+
+  useEffect(() => {
+    if (!visible || stage !== 2 || closing) return;
+    // The letters are already flying in; continue into the page without a hold.
+    const timer = setTimeout(finish, 1100);
+    return () => clearTimeout(timer);
+  }, [visible, stage, closing, finish]);
 
   useEffect(() => {
     if (!closing) return;
@@ -51,6 +65,7 @@ export function Intro({ onReady, onDocked }) {
     const target = document.querySelector('[data-logo-destination]') || document.querySelector('.header .logo');
     target?.classList.add('logo-docking-target');
     onReady(true);
+    onAssembly(true);
     let animation, raf, disposed = false;
     const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
     const complete = () => {
@@ -59,7 +74,6 @@ export function Intro({ onReady, onDocked }) {
       target?.classList.remove('logo-docking-target');
       setVisible(false);
       onReady(true);
-      onDocked(true);
     };
     const dock = () => {
       const logo = flyingLogo.current;
@@ -73,15 +87,15 @@ export function Intro({ onReady, onDocked }) {
       animation = logo.animate([
         { transform: 'translate(0,0) scale(1)', opacity: 1 },
         { transform: `translate(${to.left-from.left}px,${to.top-from.top}px) scale(${to.width/from.width},${to.height/from.height})`, opacity: 1 },
-      ], { duration: reduced ? 0 : 1800, easing: 'cubic-bezier(.4,0,.2,1)', fill: 'forwards' });
+      ], { duration: reduced ? 0 : 1000, easing: 'cubic-bezier(.4,0,.2,1)', fill: 'forwards' });
       animation.finished.then(() => { if (!disposed) raf = requestAnimationFrame(complete); }).catch(() => { if (!disposed) complete(); });
     };
     raf = requestAnimationFrame(() => { raf = requestAnimationFrame(dock); });
     return () => { disposed = true; cancelAnimationFrame(raf); animation?.cancel(); target?.classList.remove('logo-docking-target'); };
-  }, [closing, onReady, onDocked]);
+  }, [closing, onReady, onAssembly]);
 
   useEffect(() => {
-    const replay = () => { window.scrollTo({ top: 0, behavior: 'instant' }); setClosing(false); setVisible(true); };
+    const replay = () => { window.scrollTo({ top: 0, behavior: 'instant' }); setStage(0); setClosing(false); setVisible(true); };
     window.addEventListener('forge:replay', replay);
     return () => window.removeEventListener('forge:replay', replay);
   }, []);
@@ -97,7 +111,7 @@ export function Intro({ onReady, onDocked }) {
     <canvas className="solar-canvas" ref={scene} aria-label={language === 'ru' ? 'Солнечная система, полёт к Земле и появление логотипа FORGE KG' : 'Solar system fly-through to Earth and the FORGE KG logo'} role="img" />
     <div className="intro-top"><button className="intro-skip" ref={skipButton} onClick={finish} type="button" aria-label={text.skip}><span className="intro-skip-full">{text.skip}</span><span className="intro-skip-short">{text.skipShort}</span></button></div>
     <div className="flight-logo" ref={flyingLogo} role="img" aria-label="FORGE KG">
-      <BrandGlobe paused bare />
+      <BrandGlobe paused animated assemble={stage === 2 || closing} />
     </div>
     <div className="intro-bottom"><p className="intro-welcome">{welcome}</p></div>
   </div>;

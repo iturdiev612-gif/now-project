@@ -65,7 +65,7 @@ function StudioApp() {
     return () => cancelAnimationFrame(frame);
   }, []);
 
-  return <><SpaceBackdrop /><Intro onReady={setReady} onDocked={setLogoReady} /><div className={`studio-shell ${ready ? 'is-ready' : ''}`} inert={!ready ? true : undefined}><Header page={page} /><main id="main" ref={main}><PageContent logoReady={logoReady} /></main><Footer /><MessengerDock /><RevealMotion /></div></>;
+  return <><SpaceBackdrop /><Intro onReady={setReady} onAssembly={setLogoReady} /><div className={`studio-shell ${ready ? 'is-ready' : ''}`} inert={!ready ? true : undefined}><Header page={page} /><main id="main" ref={main}><PageContent logoReady={logoReady} /></main><Footer /><MessengerDock /><RevealMotion /></div></>;
 }
 
 export default function App() {

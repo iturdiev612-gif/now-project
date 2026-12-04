@@ -42,7 +42,8 @@ export function mountSolar(canvas, onStage, reduced) {
     if(disposed)return;
     if(!start)start=now;
     if(last&&now-last<32){frame=requestAnimationFrame(draw);return;}last=now;
-    const t=reduced?10:Math.min((now-start)/1000,10.9), zoom=ease((t-3.1)/4.1);
+    // Reach Earth in five seconds; logo assembly begins at this handover.
+    const t=reduced?10:Math.min((now-start)/1000*1.45,10.9), zoom=ease((t-3.1)/4.1);
     const next=t<3.1?0:t<7.2?1:2;if(next!==stage){stage=next;onStage(next);}
     ctx.fillStyle='#000b08';ctx.fillRect(0,0,width,height);
     const nebula=ctx.createRadialGradient(width*.6,height*.43,0,width*.6,height*.43,width*.65);nebula.addColorStop(0,'#003b284d');nebula.addColorStop(1,'#001b1400');ctx.fillStyle=nebula;ctx.fillRect(0,0,width,height);

@@ -37,26 +37,25 @@ main>section,.forge-hero,.page-head,.portfolio,.portfolio+section,.calc-section,
 .globe-orbit ellipse{fill:none;stroke:#78ffe0;stroke-width:5}
 .globe-wordmark{z-index:3;mix-blend-mode:normal;filter:url(#forge-ink-key) hue-rotate(-65deg) saturate(.85)}
 .brand-aura{inset:12% 8%;background:radial-gradient(ellipse,#00eeaa20,transparent 70%)}
-.flight-logo{opacity:0;mix-blend-mode:normal;filter:none;transition:opacity .7s}
+.flight-logo{opacity:0;mix-blend-mode:normal;filter:none;transition:opacity .45s}
 .stage-2 .flight-logo,.is-leaving .flight-logo{opacity:1}
-.stage-2 .flight-logo .globe-art{animation:globe-settle 1.4s cubic-bezier(.2,.65,.2,1) both}
+.stage-2 .flight-logo .globe-art{animation:none}
 .is-leaving .flight-logo .globe-art{animation:none}
 .is-leaving .flight-logo{opacity:1;transition:none;will-change:transform}
 .is-leaving .solar-canvas{transition-duration:.25s}
 .logo-docking-target{visibility:hidden!important}
 
-/* First dock the Earth, then let each original letter settle into place. */
-.is-bare :is(.globe-orbit,.globe-wordmark),
+/* Assembly starts with Earth arrival and continues unchanged through docking. */
 .logo-assembly.is-waiting :is(.globe-orbit,.globe-wordmark){visibility:hidden}
 .globe-letter{transform-box:view-box;transform-origin:728px 500px}
 .logo-assembly.is-assembling .globe-letter{
-  animation:forge-letter-arrive 2.8s cubic-bezier(.16,.65,.22,1) both;
-  animation-delay:calc(.45s + var(--letter-index) * .18s);
+  animation:forge-letter-arrive 2.4s cubic-bezier(.16,.65,.22,1) both;
+  animation-delay:calc(var(--letter-index) * .12s);
 }
-.logo-assembly.is-assembling .globe-signature{animation:forge-signature-arrive 1.4s 3.1s ease-out both}
+.logo-assembly.is-assembling .globe-signature{animation:forge-signature-arrive 1s 2.1s ease-out both}
 .orbit-embrace{transform-box:view-box;transform-origin:728px 534px}
-.logo-assembly.is-assembling .orbit-embrace{animation:forge-orbit-settle 4.8s .25s cubic-bezier(.2,.6,.25,1) both}
-.logo-assembly.is-assembling .globe-orbit ellipse{stroke-dasharray:1;animation:forge-orbit-draw 4.6s .25s cubic-bezier(.3,.1,.2,1) both}
+.logo-assembly.is-assembling .orbit-embrace{animation:forge-orbit-settle 3.6s cubic-bezier(.2,.6,.25,1) both}
+.logo-assembly.is-assembling .globe-orbit ellipse{stroke-dasharray:1;animation:forge-orbit-draw 3.6s cubic-bezier(.3,.1,.2,1) both}
 .is-paused .logo-assembly :is(.globe-letter,.globe-signature,.orbit-embrace),
 .is-paused .logo-assembly .globe-orbit ellipse{animation-play-state:paused}
 @keyframes forge-letter-arrive{

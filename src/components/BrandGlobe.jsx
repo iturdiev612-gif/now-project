@@ -5,10 +5,10 @@ import Earth from './Earth.jsx';
 const letterEdges = [179, 338, 514, 711, 869, 1035, 1245, 1390];
 const letters = [...'FORGEKG'];
 
-export default function BrandGlobe({ paused = false, destination = false, assemble = true, bare = false }) {
+export default function BrandGlobe({ paused = false, destination = false, animated = destination, assemble = true }) {
   const clipId = `forge-lettering-${useId().replace(/:/g, '')}`;
   const orbitMaskId = `${clipId}-orbit`;
-  return <div className={`globe-art${destination ? ` logo-assembly ${assemble ? 'is-assembling' : 'is-waiting'}` : ''}${bare ? ' is-bare' : ''}`} data-logo-destination={destination || undefined}>
+  return <div className={`globe-art${animated ? ` logo-assembly ${assemble ? 'is-assembling' : 'is-waiting'}` : ''}`} data-logo-destination={destination || undefined}>
     <Earth paused={paused} />
     <svg className="globe-orbit" viewBox="0 0 1456 1088" aria-hidden="true">
       <defs><mask id={orbitMaskId} maskUnits="userSpaceOnUse" x="0" y="0" width="1456" height="1088">

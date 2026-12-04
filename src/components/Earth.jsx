@@ -24,12 +24,17 @@ export default function Earth({ paused }) {
         for(const [p,lon,lat,light,z] of coords){const u=((lon+rotation.current)%1+1)%1,index=(Math.floor(lat*(h-1))*w+Math.floor(u*(w-1)))*4,rim=(1-z)**4;
           pixels.data[p]=data[index]*light+rim*12;pixels.data[p+1]=data[index+1]*light+rim*54;pixels.data[p+2]=data[index+2]*light+rim*100;pixels.data[p+3]=255;
         }sc.putImageData(pixels,0,0);ctx.drawImage(sphere,29,29,454,454);
+      }else{
+        const ocean=ctx.createRadialGradient(175,160,15,256,256,227);ocean.addColorStop(0,'#296f97');ocean.addColorStop(.6,'#0b344f');ocean.addColorStop(1,'#020f22');ctx.fillStyle=ocean;ctx.beginPath();ctx.arc(256,256,227,0,Math.PI*2);ctx.fill();
       }
       ctx.beginPath();ctx.arc(256,256,227,0,Math.PI*2);ctx.strokeStyle='#9ae0ff99';ctx.lineWidth=1.5;ctx.stroke();
       if(visible&&!document.hidden&&!paused&&!motion.matches)frame=requestAnimationFrame(draw);
     }
-    function sync(){cancelAnimationFrame(frame);last=0;if(visible&&!document.hidden)draw();}
+    // Paint a persistent frame even while the intro hides this canvas.
+    // Intersection controls rotation only, never whether the planet exists.
+    function sync(){cancelAnimationFrame(frame);last=0;draw();}
     const image=new Image();image.onload=()=>{if(disposed)return;const map=document.createElement('canvas');map.width=1024;map.height=512;const mc=map.getContext('2d');mc.drawImage(image,0,0,1024,512);texture=mc.getImageData(0,0,1024,512);sync();};image.src='assets/earth-day.jpg';
+    sync();
     const observer=new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;sync();});observer.observe(canvas);
     document.addEventListener('visibilitychange',sync);motion.addEventListener('change',sync);
     return()=>{disposed=true;cancelAnimationFrame(frame);observer.disconnect();image.onload=null;document.removeEventListener('visibilitychange',sync);motion.removeEventListener('change',sync);};

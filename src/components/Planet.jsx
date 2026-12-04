@@ -1,9 +1,10 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useStudio } from '../StudioContext.jsx';
 import BrandGlobe from './BrandGlobe.jsx';
 
 export default function Planet({ assemble = true }) {
   const [paused, setPaused] = useState(false);
+  useEffect(() => { if (!assemble) setPaused(false); }, [assemble]);
   const { language } = useStudio();
   const labels = {
     ru: ['Остановить анимацию', 'Продолжить анимацию'],

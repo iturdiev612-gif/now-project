@@ -1,13 +1,13 @@
-/* Keep headings consistently white, including former gradient accents. */
+/* Clear, self-hosted typography for both Cyrillic and Latin headings. */
 .studio-shell :is(h1,h2,h3,h4),
 .studio-shell :is(h1,h2,h3,h4) span,
 .studio-shell .team-directory-title,
 .intro-bottom p {
-  font-family:var(--handwriting);
-  font-weight:400;
+  font-family:Manrope,Arial,sans-serif;
+  font-weight:600;
   font-style:normal;
-  letter-spacing:0;
-  line-height:1.25;
+  letter-spacing:-.035em;
+  line-height:1.18;
   color:#fff;
   background:none;
   -webkit-text-fill-color:currentColor;
@@ -15,7 +15,11 @@
 .forge-hero h1 span{font-size:1em}
 .intro-bottom p{max-width:min(900px,90vw);margin-inline:auto;text-wrap:balance}
 .studio-shell :is(h1,h2,h3,h4){text-wrap:balance}
-.person-title h3{line-height:1.25}
+.person-title h3{line-height:1.3;letter-spacing:-.02em}
+.studio-shell .portfolio-body h3{font-size:clamp(1.35rem,2.2vw,1.65rem);font-weight:600;line-height:1.3;letter-spacing:-.025em;overflow-wrap:anywhere}
+.portfolio-card-top{align-items:flex-start;flex-wrap:wrap;gap:6px 16px}
+.portfolio-card-top h3{flex:1 1 180px;min-width:0}
+.studio-shell .team-directory-title{line-height:1.3}
 @media(max-width:600px){.intro-bottom p{font-size:clamp(1.5rem,6.4vw,2rem)}}
 
 /* Image geometry stays in place until a cover is decoded. */
@@ -30,13 +34,14 @@
 @keyframes cover-shimmer{to{translate:100% 0}}
 @media(prefers-reduced-motion:reduce){.image-placeholder::after{animation:none}.portfolio-cover img{transition:none}}
 
-/* Fine connected calligraphy, with enough room for ascenders and descenders. */
-.studio-shell :is(h1,h2,h3,h4),.studio-shell .team-directory-title{line-height:1.4}
+/* Comfortable line lengths without ornamental letterforms. */
+.forge-hero h1{max-width:850px}
+.intro-bottom p{font-weight:500;letter-spacing:-.025em}
 .intro-top{justify-content:flex-end}
 .intro-bottom{padding-inline:24px;box-sizing:border-box}
-.intro-bottom .intro-welcome{margin:0;max-width:min(1020px,90vw);font-size:clamp(1.8rem,3.4vw,3rem);line-height:1.5;animation:welcome-appear 1.2s ease-out both}
+.intro-bottom .intro-welcome{margin:0;max-width:min(1020px,90vw);font-size:clamp(1.3rem,2.7vw,2.4rem);line-height:1.4;animation:welcome-appear 1.2s ease-out both}
 .is-leaving .intro-bottom{transition:opacity .65s ease;opacity:0}
 .image-placeholder{background:rgba(195,222,216,.09);box-shadow:inset 0 0 0 1px #b6dcd712}
 @keyframes welcome-appear{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
-@media(max-width:600px){.intro-bottom .intro-welcome{font-size:clamp(1.65rem,7.2vw,2.2rem);max-width:100%;line-height:1.5}}
+@media(max-width:600px){.intro-bottom .intro-welcome{font-size:clamp(1.2rem,5.2vw,1.65rem);max-width:100%;line-height:1.4}}
 @media(prefers-reduced-motion:reduce){.intro-bottom .intro-welcome{animation:none}.is-leaving .intro-bottom{transition:none}}

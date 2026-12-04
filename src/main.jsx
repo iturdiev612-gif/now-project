@@ -28,7 +28,7 @@ async function start() {
   await Promise.all([
     wait(reduced ? 0 : Math.max(0, 1800 - elapsed)),
     Promise.race([
-      document.fonts.load('400 32px "Forge Script"', 'Добро пожаловать').catch(() => {}),
+      document.fonts.load('600 32px Manrope', 'Добро пожаловать').catch(() => {}),
       wait(2500),
     ]),
   ]);

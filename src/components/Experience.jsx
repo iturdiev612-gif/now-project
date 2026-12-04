@@ -9,7 +9,7 @@ const copy = {
   ky: { enter: 'Сайтка кирүү', skip: 'Киришүүнү өткөрүү', skipShort: 'Өткөрүү', orbit: 'Идеялар жаңы орбитага чыгат', view: 'КӨРҮҮ', scroll: 'Көбүрөөк көрүү үчүн жылдырыңыз', replay: 'Киришүүнү кайталоо' },
 };
 
-export function Intro({ onReady }) {
+export function Intro({ onReady, onDocked }) {
   const { language } = useStudio();
   const text = copy[language];
   const scene = useRef(null);
@@ -25,8 +25,9 @@ export function Intro({ onReady }) {
   const finish = useCallback(() => setClosing(true), []);
 
   useEffect(() => {
-    if (!visible) { onReady(true); return; }
+    if (!visible) { onReady(true); onDocked(true); return; }
     onReady(false);
+    onDocked(false);
     const previous = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
     returnFocus.current = document.activeElement;
@@ -35,7 +36,7 @@ export function Intro({ onReady }) {
     document.addEventListener('keydown', escape);
     const timer = setTimeout(finish, matchMedia('(prefers-reduced-motion: reduce)').matches ? 180 : 10800);
     return () => { clearTimeout(timer); document.body.style.overflow = previous; document.removeEventListener('keydown', escape); if (returnFocus.current?.isConnected) returnFocus.current.focus({ preventScroll: true }); };
-  }, [visible, finish, onReady]);
+  }, [visible, finish, onReady, onDocked]);
 
   useEffect(() => {
     if (!visible || !scene.current) return;
@@ -58,6 +59,7 @@ export function Intro({ onReady }) {
       target?.classList.remove('logo-docking-target');
       setVisible(false);
       onReady(true);
+      onDocked(true);
     };
     const dock = () => {
       const logo = flyingLogo.current;
@@ -76,7 +78,7 @@ export function Intro({ onReady }) {
     };
     raf = requestAnimationFrame(() => { raf = requestAnimationFrame(dock); });
     return () => { disposed = true; cancelAnimationFrame(raf); animation?.cancel(); target?.classList.remove('logo-docking-target'); };
-  }, [closing, onReady]);
+  }, [closing, onReady, onDocked]);
 
   useEffect(() => {
     const replay = () => { window.scrollTo({ top: 0, behavior: 'instant' }); setClosing(false); setVisible(true); };
@@ -95,7 +97,7 @@ export function Intro({ onReady }) {
     <canvas className="solar-canvas" ref={scene} aria-label={language === 'ru' ? 'Солнечная система, полёт к Земле и появление логотипа FORGE KG' : 'Solar system fly-through to Earth and the FORGE KG logo'} role="img" />
     <div className="intro-top"><button className="intro-skip" ref={skipButton} onClick={finish} type="button" aria-label={text.skip}><span className="intro-skip-full">{text.skip}</span><span className="intro-skip-short">{text.skipShort}</span></button></div>
     <div className="flight-logo" ref={flyingLogo} role="img" aria-label="FORGE KG">
-      <BrandGlobe paused />
+      <BrandGlobe paused bare />
     </div>
     <div className="intro-bottom"><p className="intro-welcome">{welcome}</p></div>
   </div>;

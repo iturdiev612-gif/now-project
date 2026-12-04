@@ -14,7 +14,7 @@ import SpaceBackdrop from './components/SpaceBackdrop.jsx';
 const route = location.pathname.split('/').pop()?.replace('.html', '') || 'index';
 const page = ['index', 'services', 'work', 'team', 'contact'].includes(route) ? route : 'index';
 
-function PageContent() {
+function PageContent({ logoReady }) {
   const { t } = useStudio();
   switch (page) {
     case 'services': return <>
@@ -30,7 +30,7 @@ function PageContent() {
       <Team /><CallToAction />
     </>;
     case 'contact': return <Contact />;
-    default: return <><Hero /><Portfolio /><Niches /><Team compact /><Process /><FAQ /><CallToAction /></>;
+    default: return <><Hero logoReady={logoReady} /><Portfolio /><Niches /><Team compact /><Process /><FAQ /><CallToAction /></>;
   }
 }
 
@@ -39,6 +39,7 @@ function StudioApp() {
   const main = useRef(null);
   const firstRender = useRef(true);
   const [ready, setReady] = useState(false);
+  const [logoReady, setLogoReady] = useState(false);
 
   useEffect(() => {
     const titles = { services: 0, work: 4, team: 3, contact: 5 };
@@ -64,7 +65,7 @@ function StudioApp() {
     return () => cancelAnimationFrame(frame);
   }, []);
 
-  return <><SpaceBackdrop /><Intro onReady={setReady} /><div className={`studio-shell ${ready ? 'is-ready' : ''}`} inert={!ready ? true : undefined}><Header page={page} /><main id="main" ref={main}><PageContent /></main><Footer /><MessengerDock /><RevealMotion /></div></>;
+  return <><SpaceBackdrop /><Intro onReady={setReady} onDocked={setLogoReady} /><div className={`studio-shell ${ready ? 'is-ready' : ''}`} inert={!ready ? true : undefined}><Header page={page} /><main id="main" ref={main}><PageContent logoReady={logoReady} /></main><Footer /><MessengerDock /><RevealMotion /></div></>;
 }
 
 export default function App() {

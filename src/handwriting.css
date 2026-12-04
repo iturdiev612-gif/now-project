@@ -1,32 +1,31 @@
-/* Calligraphy only in the hero accent and the intro welcome. */
+/* Clear handwriting with Cyrillic support and open, distinct letterforms. */
+@font-face{font-family:'Forge Hand';src:url('/assets/fonts/caveat-variable.ttf') format('truetype');font-style:normal;font-weight:400 700;font-display:swap}
+:root{--handwriting:'Forge Hand','Segoe Print',cursive}
 .studio-shell :is(h1,h2,h3,h4),
 .studio-shell :is(h1,h2,h3,h4) span,
 .studio-shell .team-directory-title,
+.studio-shell .cover-brand,
 .intro-bottom p {
-  font-family:Manrope,Arial,sans-serif;
+  font-family:var(--handwriting);
   font-weight:600;
   font-style:normal;
-  letter-spacing:-.035em;
-  line-height:1.18;
+  letter-spacing:.01em;
+  line-height:1.25;
   color:#fff;
   background:none;
   -webkit-text-fill-color:currentColor;
 }
 .forge-hero h1 span{font-size:1em}
-.studio-shell .forge-hero h1 span{
-  font-family:var(--handwriting);
-  font-weight:400;
-  letter-spacing:.005em;
-  line-height:1.3;
-  font-size:1.16em;
-}
+.studio-shell .forge-hero h1 span{font-size:1em;line-height:inherit}
 .intro-bottom p{max-width:min(900px,90vw);margin-inline:auto;text-wrap:balance}
 .studio-shell :is(h1,h2,h3,h4){text-wrap:balance}
-.person-title h3{line-height:1.3;letter-spacing:-.02em}
-.studio-shell .portfolio-body h3{font-size:clamp(1.35rem,2.2vw,1.65rem);font-weight:600;line-height:1.3;letter-spacing:-.025em;overflow-wrap:anywhere}
+.studio-shell .person-title h3{font-size:1.9rem;line-height:1.35;letter-spacing:.005em}
+.studio-shell .portfolio-body h3{font-size:clamp(1.9rem,2.5vw,2.2rem);font-weight:600;line-height:1.25;letter-spacing:.01em;overflow-wrap:anywhere}
+.studio-shell .cover-brand{font-size:clamp(2.2rem,3.6vw,3.5rem);line-height:1.2;text-shadow:0 2px 14px #000a}
+.studio-shell h4{font-size:1.6rem}
 .portfolio-card-top{align-items:flex-start;flex-wrap:wrap;gap:6px 16px}
 .portfolio-card-top h3{flex:1 1 180px;min-width:0}
-.studio-shell .team-directory-title{line-height:1.3}
+.studio-shell .team-directory-title{line-height:1.35}
 @media(max-width:600px){.intro-bottom p{font-size:clamp(1.5rem,6.4vw,2rem)}}
 
 /* Image geometry stays in place until a cover is decoded. */
@@ -43,7 +42,7 @@
 
 /* Comfortable line lengths and space for the handwritten descenders. */
 .forge-hero h1{max-width:850px}
-.intro-bottom p{font-family:var(--handwriting);font-weight:400;letter-spacing:.005em}
+.intro-bottom p{font-family:var(--handwriting);font-weight:500;letter-spacing:.01em}
 .intro-top{justify-content:flex-end}
 .intro-bottom{padding-inline:24px;box-sizing:border-box}
 .intro-bottom .intro-welcome{margin:0;max-width:min(1020px,90vw);font-size:clamp(1.8rem,3.4vw,3rem);line-height:1.4;animation:welcome-appear 1.2s ease-out both}

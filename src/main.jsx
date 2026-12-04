@@ -30,7 +30,7 @@ async function start() {
     Promise.race([
       Promise.all([
         document.fonts.load('600 32px Manrope', 'Добро пожаловать'),
-        document.fonts.load('400 40px "Forge Script"', 'разработчиков'),
+        document.fonts.load('600 40px "Forge Hand"', 'Разработчиков AROMA DONNA'),
       ]).catch(() => {}),
       wait(2500),
     ]),
